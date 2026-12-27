@@ -10,7 +10,7 @@ def load_data():
     base_dir = os.path.dirname(os.path.abspath(__file__))
     raw_dir = base_dir
     for root, dirs, files in os.walk(base_dir):
-        if "orders.csv" in files:
+        if "orders.zip.zip" in files:
             raw_dir = root
             break
     orders = pd.read_csv(os.path.join(raw_dir, "orders.zip.zip"))
