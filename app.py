@@ -55,3 +55,11 @@ with c2:
     st.subheader("Gross GMV by City & Daypart")
     ct = deliv.groupby(['City', 'Hour_Band'])['gmv'].sum().unstack(fill_value=0)
     st.bar_chart(ct)
+    st.markdown("---")
+st.subheader("📊 Detailed Report Pages (Power BI Views)")
+t1, t2, t3, t4 = st.tabs(["Executive Summary", "Demand & Hourly", "Unit Economics", "A/B Experiment"])
+with t1: st.image("executive.png", use_container_width=True)
+with t2: st.image("demand.png", use_container_width=True)
+with t3: st.image("economics.png", use_container_width=True)
+with t4: st.image("ab_experiment.png", use_container_width=True)
+
