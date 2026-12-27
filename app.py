@@ -3,7 +3,7 @@ import pandas as pd
 import numpy as np
 import streamlit as st
 
-st.set_page_config(page_title="Ziptto Night Owl", page_icon="🦉", layout="wide")
+st.set_page_config(page_title="Ziptto Night Owl", page_icon="🌙", layout="wide")
 
 @st.cache_data
 def load_data():
@@ -17,7 +17,7 @@ def load_data():
     exp = pd.read_csv(os.path.join(raw_dir, "experiment_assignment.csv"))
     df = orders[orders['is_test'] == False].drop_duplicates(subset=['order_id', 'status']).copy()
     df['created_ist'] = pd.to_datetime(df['created_at'].astype(str).str.slice(0, 19).str.replace('T', ' '))
-    city_map = {'bangalore': 'Bengaluru', 'blr': 'Bengaluru', 'bombay': 'Mumbai', 'gurgaon': 'Gurugram'}
+    city_map = {'bangalore': 'Bengaluru','Hyd':'Hyderabad', 'blr': 'Bengaluru', 'bombay': 'Mumbai', 'gurgaon': 'Gurugram'}
     df['City'] = df['city'].astype(str).str.strip().str.lower().map(city_map).fillna(df['city'].astype(str).str.strip().str.title())
     df['Hour_IST'] = df['created_ist'].dt.hour
     df['Week_Start'] = df['created_ist'].dt.to_period('W-SUN').apply(lambda r: str(r.start_time.date()))
