@@ -13,7 +13,7 @@ def load_data():
         if "orders.csv" in files:
             raw_dir = root
             break
-    orders = pd.read_csv(os.path.join(raw_dir, "orders.csv"))
+    orders = pd.read_csv(os.path.join(raw_dir, "orders.zip.zip"))
     exp = pd.read_csv(os.path.join(raw_dir, "experiment_assignment.csv"))
     df = orders[orders['is_test'] == False].drop_duplicates(subset=['order_id', 'status']).copy()
     df['created_ist'] = pd.to_datetime(df['created_at'].astype(str).str.slice(0, 19).str.replace('T', ' '))
