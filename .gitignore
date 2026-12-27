@@ -1,0 +1,5 @@
+.venv_clean/
+.venv_new/
+.venv_fix/
+__pycache__/
+*.pbix
